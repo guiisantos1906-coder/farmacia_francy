@@ -673,20 +673,122 @@
       color: var(--muted);
     }
 
+    /* SELETOR CUSTOMIZADO DE ORDENAÇÃO */
     .sort-box {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 0.84rem;
+      position: relative;
+      z-index: 15;
     }
 
-    .sort-box select {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+    .sort-label {
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .custom-sort {
+      position: relative;
+      min-width: 192px;
+    }
+
+    .sort-trigger {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
       background: #ffffff;
+      color: var(--francy-blue);
       font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .sort-trigger:hover,
+    .custom-sort.open .sort-trigger {
+      border-color: var(--francy-blue);
+      box-shadow: 0 0 0 3px rgba(24, 32, 120, 0.08);
+    }
+
+    .sort-trigger-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sort-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .custom-sort.open .sort-chevron {
+      transform: rotate(180deg);
+    }
+
+    .sort-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 215px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 35;
+    }
+
+    .custom-sort.open .sort-menu {
+      display: flex;
+    }
+
+    .sort-option {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
       font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .sort-option:hover {
+      background: var(--bg);
+      color: var(--francy-blue);
+    }
+
+    .sort-option.active {
+      background: var(--francy-blue-light);
+      color: var(--francy-blue);
+      font-weight: 700;
+    }
+
+    .sort-check {
+      color: var(--francy-red);
+      font-weight: 800;
+      font-size: 0.85rem;
     }
 
     .products-grid {
@@ -1607,6 +1709,22 @@
       .cart-text-stack {
         display: none;
       }
+      .sort-box {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .custom-sort {
+        flex: 1;
+        max-width: 230px;
+      }
+      .sort-menu {
+        left: 0;
+        right: 0;
+        min-width: 100%;
+      }
+      .sort-option {
+        padding: 12px;
+      }
       .products-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
@@ -1819,14 +1937,39 @@
           <h2 id="catalogTitle">Ofertas e Mais Vendidos</h2>
           <p id="catalogSubtitle">Preços válidos para pedidos online na unidade <strong id="catalogUnitSpan">Torre (24 Horas)</strong></p>
         </div>
+
         <div class="sort-box">
-          <label for="sortSelect">Ordenar:</label>
-          <select id="sortSelect" onchange="filterAndSortProducts()">
-            <option value="featured">Destaques</option>
-            <option value="discount">Maior Desconto</option>
-            <option value="price-asc">Menor Preço</option>
-            <option value="price-desc">Maior Preço</option>
-          </select>
+          <span class="sort-label">Ordenar por:</span>
+          <input type="hidden" id="sortSelect" value="featured" />
+
+          <div class="custom-sort" id="customSort">
+            <button type="button" class="sort-trigger" id="sortTrigger" aria-expanded="false" onclick="toggleSortMenu(event)">
+              <span class="sort-trigger-left">
+                <span>↕️</span>
+                <span id="sortCurrentLabel">Destaques</span>
+              </span>
+              <svg class="sort-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+
+            <div class="sort-menu" id="sortMenu" role="listbox">
+              <button type="button" class="sort-option active" data-value="featured" onclick="selectSortOption('featured', 'Destaques', this)">
+                <span>Destaques</span>
+                <span class="sort-check">✓</span>
+              </button>
+              <button type="button" class="sort-option" data-value="discount" onclick="selectSortOption('discount', 'Maior Desconto', this)">
+                <span>Maior Desconto</span>
+                <span class="sort-check"></span>
+              </button>
+              <button type="button" class="sort-option" data-value="price-asc" onclick="selectSortOption('price-asc', 'Menor Preço', this)">
+                <span>Menor Preço</span>
+                <span class="sort-check"></span>
+              </button>
+              <button type="button" class="sort-option" data-value="price-desc" onclick="selectSortOption('price-desc', 'Maior Preço', this)">
+                <span>Maior Preço</span>
+                <span class="sort-check"></span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2272,6 +2415,47 @@
       clearTimeout(el._timer);
       el._timer = setTimeout(() => el.classList.remove('show'), 2200);
     }
+
+    function toggleSortMenu(e) {
+      e.stopPropagation();
+      const box = document.getElementById('customSort');
+      const trigger = document.getElementById('sortTrigger');
+      const isOpen = box.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function selectSortOption(value, label, btn) {
+      document.getElementById('sortSelect').value = value;
+      document.getElementById('sortCurrentLabel').textContent = label;
+
+      document.querySelectorAll('#sortMenu .sort-option').forEach(opt => {
+        const isSelected = opt === btn;
+        opt.classList.toggle('active', isSelected);
+        opt.querySelector('.sort-check').textContent = isSelected ? '✓' : '';
+      });
+
+      document.getElementById('customSort').classList.remove('open');
+      document.getElementById('sortTrigger').setAttribute('aria-expanded', 'false');
+      filterAndSortProducts();
+    }
+
+    document.addEventListener('click', () => {
+      const box = document.getElementById('customSort');
+      if (box && box.classList.contains('open')) {
+        box.classList.remove('open');
+        document.getElementById('sortTrigger').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const box = document.getElementById('customSort');
+        if (box && box.classList.contains('open')) {
+          box.classList.remove('open');
+          document.getElementById('sortTrigger').setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
 
     function updateStoreStatus() {
       const pill = document.getElementById('statusPill');
