@@ -75,4 +75,512 @@
     .encarte-ig-link { color: #ffd166; text-decoration: none; font-weight: 700; }
     .encarte-cards-stack { display: flex; flex-direction: column; gap: 10px; }
     .encarte-white-card { background: #fff; color: var(--text); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .encarte-badge-blue, .encarte-badge-red { width: 50px; height: 44px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; flex-shrink: 0; font-weight: 80
+    .encarte-badge-blue, .encarte-badge-red { width: 50px; height: 44px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; flex-shrink: 0; font-weight: 800; }
+    .encarte-badge-blue { background: var(--francy-blue); color: #ffd166; font-size: 0.9rem; }
+    .encarte-badge-blue small { font-size: 0.56rem; color: #fff; }
+    .encarte-badge-red { background: var(--francy-red); color: #fff; font-size: 0.75rem; }
+    .encarte-badge-red small { font-size: 0.54rem; }
+    .encarte-card-info { flex: 1; }
+    .encarte-card-info span { display: block; font-size: 0.64rem; font-weight: 800; color: var(--francy-red); }
+    .encarte-card-info strong { font-size: 0.85rem; }
+    .encarte-stores-bar { background: rgba(11,16,66,0.75); border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stores-bar-left { display: flex; align-items: center; gap: 10px; }
+    .stores-bar-left span { display: block; font-size: 0.62rem; font-weight: 800; color: #4ade80; }
+    .stores-bar-left strong { font-size: 0.8rem; }
+    .btn-trocar-mini { background: rgba(255,255,255,0.16); border: none; color: #fff; font-weight: 700; font-size: 0.75rem; padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+
+    /* CATEGORIAS */
+    .categories-nav { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 66px; z-index: 35; }
+    .categories-list { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 10px 20px; scrollbar-width: none; }
+    .categories-list::-webkit-scrollbar { display: none; }
+    .cat-pill { white-space: nowrap; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .cat-pill.active { background: var(--francy-blue); border-color: var(--francy-blue); color: #fff; }
+
+    /* CATÁLOGO */
+    .catalog-section { padding: 28px 0 42px; }
+    .catalog-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+    .catalog-header h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.45rem; color: var(--francy-blue); }
+    .catalog-header p { font-size: 0.85rem; color: var(--muted); }
+    .sort-box { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; }
+    .sort-box select { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-family: inherit; font-weight: 600; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 16px; }
+    .product-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .discount-badge { position: absolute; top: 10px; left: 10px; background: var(--francy-red); color: #fff; font-weight: 800; font-size: 0.7rem; padding: 3px 7px; border-radius: 6px; z-index: 2; }
+    .generic-tag { position: absolute; top: 10px; right: 10px; background: #fef08a; color: #854d0e; font-weight: 800; font-size: 0.65rem; padding: 3px 6px; border-radius: 6px; z-index: 2; }
+    .product-emoji-box { height: 105px; background: var(--bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 2.7rem; margin-bottom: 10px; }
+    .product-cat { font-size: 0.68rem; font-weight: 700; color: var(--francy-blue); text-transform: uppercase; }
+    .product-title { font-size: 0.93rem; font-weight: 700; margin: 4px 0; line-height: 1.3; }
+    .product-sub { font-size: 0.76rem; color: var(--muted); margin-bottom: 10px; }
+    .price-block { margin-bottom: 10px; }
+    .old-price { display: block; font-size: 0.76rem; color: var(--muted); text-decoration: line-through; }
+    .current-price { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+    .btn-add-cart { width: 100%; height: 38px; border-radius: 9px; border: none; background: var(--francy-blue); color: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .qty-control { display: flex; align-items: center; justify-content: space-between; height: 38px; border-radius: 9px; background: var(--francy-blue-light); border: 1.5px solid var(--francy-blue); }
+    .qty-control button { width: 36px; height: 100%; border: none; background: transparent; color: var(--francy-blue); font-weight: 800; font-size: 1.1rem; cursor: pointer; }
+    .qty-control span { font-weight: 800; font-size: 0.86rem; color: var(--francy-blue); }
+
+    /* SERVIÇOS */
+    .services-section { padding: 42px 0; background: #fff; border-top: 1px solid var(--border); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .service-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .service-ico { font-size: 1.8rem; margin-bottom: 8px; }
+    .service-card h3 { font-size: 1rem; color: var(--francy-blue); margin-bottom: 6px; }
+    .service-card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
+    .service-card button { background: none; border: none; color: var(--francy-red); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+
+    /* UNIDADES */
+    .units-section { padding: 42px 0; background: var(--bg); border-top: 1px solid var(--border); }
+    .section-heading { text-align: center; max-width: 620px; margin: 0 auto 24px; }
+    .section-eyebrow { font-size: 0.74rem; font-weight: 800; letter-spacing: 1.2px; color: var(--francy-red); }
+    .section-heading h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.5rem; color: var(--francy-blue); margin: 4px 0; }
+    .section-heading p { font-size: 0.88rem; color: var(--muted); }
+    .city-filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .city-chip { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .city-chip.active { background: var(--francy-blue); color: #fff; border-color: var(--francy-blue); }
+    .units-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .unit-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .unit-card.selected { border-color: var(--francy-blue); box-shadow: 0 0 0 3px rgba(24,32,120,0.08); }
+    .unit-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .unit-card h3 { font-size: 0.98rem; color: var(--francy-blue); }
+    .unit-city-tag { font-size: 0.7rem; font-weight: 700; background: var(--francy-blue-light); color: var(--francy-blue); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .unit-city-tag.is-24h { background: var(--francy-red); color: #fff; }
+    .unit-address { font-size: 0.82rem; color: var(--muted); }
+    .unit-meta { font-size: 0.78rem; font-weight: 600; }
+    .unit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-unit-select { padding: 9px; border-radius: 8px; background: var(--francy-blue); color: #fff; border: none; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-unit-map { padding: 9px; border-radius: 8px; background: var(--bg); color: var(--text); border: 1px solid var(--border); font-size: 0.78rem; font-weight: 700; text-align: center; text-decoration: none; }
+
+    /* FOOTER */
+    .main-footer { background: var(--francy-blue-dark); color: #cbd5e1; padding-top: 40px; font-size: 0.84rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1.15fr 1fr; gap: 32px; padding-bottom: 30px; }
+    .footer-logo-box { background: #fff; border-radius: 12px; padding: 6px 14px; display: inline-flex; margin-bottom: 12px; }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.6; margin-bottom: 14px; }
+    .footer-ig-btn { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.8rem; padding: 10px 20px; border-radius: 10px; }
+    .main-footer h4 { color: #fff; font-size: 0.85rem; font-weight: 800; margin-bottom: 12px; }
+    .footer-plantao-line { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 0.82rem; }
+    .footer-plantao-line.green-line { color: #4ade80; }
+    .footer-inline-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-weight: 700; }
+    .footer-inline-links a { color: #fff; text-decoration: none; }
+    .pay-badges-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pay-badge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: #fff; font-weight: 700; font-size: 0.75rem; padding: 6px 11px; border-radius: 8px; }
+    .pharmacist-note { font-size: 0.75rem; color: #94a3b8; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding: 18px 0 26px; text-align: center; }
+    .anvisa-pill { display: inline-block; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #facc15; font-weight: 800; font-size: 0.74rem; padding: 7px 18px; border-radius: 999px; margin-bottom: 10px; }
+    .copyright-line { font-size: 0.73rem; color: #94a3b8; }
+
+    /* MODAIS E CARRINHO */
+    .modal-backdrop, .cart-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.58); z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open, .cart-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 500px; padding: 20px; max-height: 86dvh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .modal-header h3 { color: var(--francy-blue); font-size: 1.1rem; }
+    .modal-close { background: var(--bg); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; }
+    .modal-unit-search input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); margin-bottom: 10px; font-family: inherit; }
+    .unit-modal-list { display: flex; flex-direction: column; gap: 8px; }
+    .unit-option { padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--border); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .unit-option.active { border-color: var(--francy-blue); background: var(--francy-blue-light); }
+    .recipe-form { display: flex; flex-direction: column; gap: 11px; }
+    .recipe-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 600; }
+    .recipe-form input, .recipe-form select, .recipe-form textarea { padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); font-family: inherit; font-size: 0.88rem; }
+    .btn-whatsapp-full { width: 100%; padding: 13px; border-radius: 10px; border: none; background: var(--whatsapp); color: #fff; font-weight: 800; font-size: 0.94rem; cursor: pointer; }
+
+    .cart-drawer { position: fixed; top: 0; right: -105%; width: 100%; max-width: 410px; height: 100dvh; background: #fff; z-index: 70; display: flex; flex-direction: column; transition: right 0.28s ease; }
+    .cart-drawer.open { right: 0; }
+    .cart-header { padding: 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .free-shipping-bar { background: var(--francy-blue-light); padding: 10px 16px; font-size: 0.8rem; }
+    .progress-track { height: 6px; background: #cbd5e1; border-radius: 999px; margin-top: 6px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--whatsapp); transition: width 0.25s; }
+    .cart-items-list { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .cart-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .cart-mini-qty { display: flex; align-items: center; gap: 8px; }
+    .cart-mini-qty button { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); font-weight: 800; cursor: pointer; }
+    .cart-footer { padding: 14px 16px; border-top: 1px solid var(--border); background: #f8fafc; }
+    .checkout-fields { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .checkout-fields input, .checkout-fields select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border); font-family: inherit; font-size: 0.85rem; background: #fff; }
+    .total-row { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 3px; }
+    .grand-total { font-size: 1.05rem; font-weight: 800; color: var(--francy-blue); border-top: 1px dashed var(--border); padding-top: 6px; margin-top: 6px; }
+
+    .mobile-bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: #fff; border-top: 1px solid var(--border); display: none; grid-template-columns: repeat(4, 1fr); z-index: 45; }
+    .mobile-bottom-bar button { background: none; border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .mobile-cart-btn { color: var(--francy-red); font-weight: 700; }
+    .toast { position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--francy-blue-dark); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 90; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* MOBILE APP LAYOUT */
+    @media (max-width: 980px) {
+      .hero-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .container { padding: 0 14px; }
+      .ig-top-pill, .btn-stores-link, .cart-text-stack { display: none; }
+      .status-pill { font-size: 0.68rem; }
+      .unit-selector-btn { font-size: 0.7rem; padding: 4px 9px; }
+      .header-inner { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+      .francy-svg { height: 34px; }
+      .search-wrapper { order: 3; max-width: 100%; flex-basis: 100%; }
+      .categories-nav { top: 104px; }
+      .categories-list { padding: 9px 14px; }
+      .hero-section { padding: 20px 0 26px; }
+      .hero-cta-group { flex-direction: column; }
+      .btn-hero-red, .btn-hero-white { width: 100%; }
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product-card { padding: 11px; }
+      .product-emoji-box { height: 82px; font-size: 2.2rem; }
+      .product-title { font-size: 0.82rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .product-sub { font-size: 0.7rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .current-price { font-size: 1.05rem; }
+      .units-grid { grid-template-columns: 1fr; }
+      .city-filter-bar { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .city-chip { white-space: nowrap; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal-box { border-radius: 20px 20px 0 0; }
+      .cart-drawer { max-width: 100%; }
+      .mobile-bottom-bar { display: grid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot"></span>
+        <span id="statusText">PLANTÃO 24H • ABERTA AGORA (Torre)</span>
+      </div>
+      <div class="top-actions">
+        <button class="unit-selector-btn" onclick="openUnitModal()">
+          <span>📍 Loja: <strong id="topUnitName">Torre (24 Horas)</strong> ▾</span>
+        </button>
+        <a href="https://www.instagram.com/farmaciasfrancy/" target="_blank" rel="noopener noreferrer" class="ig-top-pill">@farmaciasfrancy</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="navy-hero-wrapper">
+    <header class="main-header">
+      <div class="container header-inner">
+        <a href="#" class="brand-logo-card">
+          <svg class="francy-svg" viewBox="0 0 330 68" xmlns="http://www.w3.org/2000/svg">
+            <g transform="skewX(-12) translate(16, 4)">
+              <rect x="0" y="0" width="96" height="58" rx="12" fill="#FFFFFF" stroke="#182078" stroke-width="3.5"/>
+              <rect x="24" y="9" width="22" height="11" rx="2" fill="#182078"/>
+              <rect x="50" y="9" width="22" height="11" rx="2" fill="#182078"/>
+              <rect x="8" y="23" width="22" height="11" rx="2" fill="#182078"/>
+              <rect x="34" y="23" width="24" height="11" rx="2" fill="#E31E24"/>
+              <rect x="62" y="23" width="24" height="11" rx="2" fill="#E31E24"/>
+              <rect x="24" y="37" width="22" height="11" rx="2" fill="#E31E24"/>
+              <rect x="50" y="37" width="22" height="11" rx="2" fill="#182078"/>
+            </g>
+            <text x="122" y="18" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11.5" letter-spacing="3.5" fill="#182078">FARMÁCIAS</text>
+            <text x="118" y="47" font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-weight="800" font-size="37" letter-spacing="-1" fill="#182078">Francy</text>
+            <text x="214" y="60.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.8" fill="#E31E24">CREDIBILIDADE POPULAR</text>
+          </svg>
+        </a>
+
+        <div class="search-wrapper">
+          <input type="text" id="searchInput" class="search-input" placeholder="Busque por medicamento, genérico, princípio ativo..." oninput="renderProducts()" />
+          <button class="search-submit-btn" onclick="renderProducts()" aria-label="Buscar">🔍</button>
+        </div>
+
+        <div class="header-actions">
+          <a href="#unidades" class="btn-stores-link">🏪 14 Lojas</a>
+          <button class="btn-recipe" onclick="openRecipeModal()">📄 Receita</button>
+          <button class="btn-cart" onclick="toggleCart(true)">
+            <div class="cart-icon-wrap">
+              <span>🛒</span>
+              <span class="cart-badge" id="cartCountBadge">0</span>
+            </div>
+            <div class="cart-text-stack">
+              <small>SUA CESTA</small>
+              <strong id="headerCartTotal">R$ 0,00</strong>
+            </div>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pills">
+            <span class="hero-tag-red">🔥 ENCARTE POPULAR FRANCY</span>
+            <span class="hero-tag-glass" id="heroUnitBadge">🕒 Unidade Torre Aberta 24h</span>
+          </div>
+          <h1>Credibilidade Popular com entrega rápida na Grande João Pessoa.</h1>
+          <p>Peça direto na unidade <strong id="heroUnitText">Torre (24 Horas)</strong> ou na filial mais perto de você. Genéricos com até <strong>60% OFF</strong> e <strong>Frete Grátis acima de R$ 60,00.</strong></p>
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn-hero-red" onclick="selectCategory('Ofertas')">🏷️ Ver Ofertas do Encarte</a>
+            <button class="btn-hero-white" onclick="openRecipeModal()">💬 Orçar Receita no WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="hero-encarte-panel">
+          <div class="encarte-panel-top">
+            <strong>🔴 ENCARTE DA SEMANA</strong>
+            <a href="https://www.instagram.com/farmaciasfrancy/" target="_blank" rel="noopener noreferrer" class="encarte-ig-link">Ver no Instagram ↗</a>
+          </div>
+          <div class="encarte-cards-stack">
+            <a href="#catalogo" class="encarte-white-card" onclick="selectCategory('Genéricos')">
+              <div class="encarte-badge-blue"><small>ATÉ</small><strong>60%</strong></div>
+              <div class="encarte-card-info">
+                <span>FESTIVAL DE GENÉRICOS</span>
+                <strong>Laboratórios Medley, EMS e Neo Química</strong>
+              </div>
+              <span>›</span>
+            </a>
+            <a href="#catalogo" class="encarte-white-card" onclick="selectCategory('Higiene')">
+              <div class="encarte-badge-red"><small>LEVE 3</small><strong>Pague 2</strong></div>
+              <div class="encarte-card-info">
+                <span>CUIDADOS DIÁRIOS</span>
+                <strong>Sabonetes, Desodorantes e Higiene</strong>
+              </div>
+              <span>›</span>
+            </a>
+            <div class="encarte-stores-bar">
+              <div class="stores-bar-left">
+                <span>🛵</span>
+                <div>
+                  <span>14 LOJAS INTEGRADAS</span>
+                  <strong>João Pessoa • Cabedelo • Santa Rita</strong>
+                </div>
+              </div>
+              <button class="btn-trocar-mini" onclick="openUnitModal()">Trocar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="categories-nav">
+    <div class="container categories-list" id="categoriesContainer"></div>
+  </nav>
+
+  <main class="catalog-section" id="catalogo">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <h2 id="catalogTitle">Ofertas e Mais Vendidos</h2>
+          <p>Preços válidos para pedidos online na unidade <strong id="catalogUnitSpan">Torre (24 Horas)</strong></p>
+        </div>
+        <div class="sort-box">
+          <label for="sortSelect">Ordenar:</label>
+          <select id="sortSelect" onchange="renderProducts()">
+            <option value="featured">Destaques</option>
+            <option value="discount">Maior Desconto</option>
+            <option value="price-asc">Menor Preço</option>
+            <option value="price-desc">Maior Preço</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </main>
+
+  <section class="services-section" id="servicos">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-eyebrow">ATENÇÃO FARMACÊUTICA</span>
+        <h2>Serviços nas Lojas Farmácias Francy</h2>
+        <p>Além do delivery, nossas equipes estão prontas para cuidar da sua saúde no balcão</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-ico">🩺</div>
+          <h3>Aferição de Pressão Arterial</h3>
+          <p>Acompanhamento rápido e seguro realizado por profissionais habilitados em nossas lojas.</p>
+          <button onclick="scheduleService('Aferição de Pressão Arterial')">Consultar na Loja →</button>
+        </div>
+        <div class="service-card">
+          <div class="service-ico">🩸</div>
+          <h3>Teste de Glicemia Capilar</h3>
+          <p>Resultado imediato para controle preventivo e acompanhamento diário da diabetes.</p>
+          <button onclick="scheduleService('Teste de Glicemia')">Consultar na Loja →</button>
+        </div>
+        <div class="service-card">
+          <div class="service-ico">💉</div>
+          <h3>Aplicação de Injetáveis</h3>
+          <p>Sala reservada seguindo rigorosamente as normas sanitárias mediante receita médica.</p>
+          <button onclick="scheduleService('Aplicação de Injetáveis')">Consultar na Loja →</button>
+        </div>
+        <div class="service-card">
+          <div class="service-ico">📋</div>
+          <h3>Orientação Farmacêutica</h3>
+          <p>Tire dúvidas sobre posologia, interações medicamentosas e intercambialidade de genéricos.</p>
+          <button onclick="scheduleService('Orientação Farmacêutica')">Falar com Farmacêutico →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="units-section" id="unidades">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-eyebrow">ONDE ESTAMOS</span>
+        <h2>Nossas Unidades na Grande João Pessoa</h2>
+        <p>Selecione uma unidade para direcionar seus pedidos ou traçar rota no Google Maps</p>
+      </div>
+      <div class="city-filter-bar">
+        <button class="city-chip active" onclick="filterUnits('Todas', this)">Todas as Lojas (14)</button>
+        <button class="city-chip" onclick="filterUnits('João Pessoa', this)">João Pessoa (11)</button>
+        <button class="city-chip" onclick="filterUnits('Cabedelo', this)">Cabedelo (2)</button>
+        <button class="city-chip" onclick="filterUnits('Santa Rita', this)">Santa Rita (1)</button>
+      </div>
+      <div class="units-grid" id="unitsGrid"></div>
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-box">
+          <svg class="francy-svg" viewBox="0 0 330 68" xmlns="http://www.w3.org/2000/svg">
+            <g transform="skewX(-12) translate(16, 4)">
+              <rect x="0" y="0" width="96" height="58" rx="12" fill="#FFFFFF" stroke="#182078" stroke-width="3.5"/>
+              <rect x="24" y="9" width="22" height="11" rx="2" fill="#182078"/>
+              <rect x="50" y="9" width="22" height="11" rx="2" fill="#182078"/>
+              <rect x="8" y="23" width="22" height="11" rx="2" fill="#182078"/>
+              <rect x="34" y="23" width="24" height="11" rx="2" fill="#E31E24"/>
+              <rect x="62" y="23" width="24" height="11" rx="2" fill="#E31E24"/>
+              <rect x="24" y="37" width="22" height="11" rx="2" fill="#E31E24"/>
+              <rect x="50" y="37" width="22" height="11" rx="2" fill="#182078"/>
+            </g>
+            <text x="122" y="18" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11.5" letter-spacing="3.5" fill="#182078">FARMÁCIAS</text>
+            <text x="118" y="47" font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-weight="800" font-size="37" letter-spacing="-1" fill="#182078">Francy</text>
+            <text x="214" y="60.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.8" fill="#E31E24">CREDIBILIDADE POPULAR</text>
+          </svg>
+        </div>
+        <p>Rede paraibana presente em João Pessoa, Cabedelo e Santa Rita levando saúde, atendimento humanizado e economia real para toda a família.</p>
+        <a href="https://www.instagram.com/farmaciasfrancy/" target="_blank" rel="noopener noreferrer" class="footer-ig-btn">Siga @farmaciasfrancy no Instagram</a>
+      </div>
+
+      <div>
+        <h4>LINKS RÁPIDOS &amp; PLANTÃO</h4>
+        <div class="footer-plantao-line green-line"><span>🕒</span><strong>Unidade Torre: Plantão 24 Horas (Todos os dias)</strong></div>
+        <div class="footer-plantao-line"><span>🏪</span><span>Demais Unidades: 07h00 às 22h00</span></div>
+        <div class="footer-inline-links">
+          <a href="#catalogo" onclick="selectCategory('Ofertas')">Ofertas do Encarte</a>
+          <span>•</span>
+          <a href="#unidades">Nossas 14 Lojas</a>
+          <span>•</span>
+          <a href="javascript:void(0)" onclick="openRecipeModal()">Enviar Receita</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>PAGAMENTO NA ENTREGA</h4>
+        <div class="pay-badges-wrap">
+          <span class="pay-badge">Pix Instantâneo</span>
+          <span class="pay-badge">Cartão Crédito / Débito</span>
+          <span class="pay-badge">Dinheiro (com troco)</span>
+        </div>
+        <p class="pharmacist-note">Farmacêutico Responsável Técnico presente durante todo o horário de funcionamento das filiais.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="anvisa-pill">SE PERSISTIREM OS SINTOMAS, O MÉDICO DEVERÁ SER CONSULTADO.</div>
+        <p class="copyright-line">Medicamentos sujeitos à prescrição médica somente serão dispensados mediante apresentação da receita válida. As imagens são meramente ilustrativas. © 2026 Farmácias Francy - Credibilidade Popular.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bottom-bar">
+    <button onclick="window.scrollTo({top:0, behavior:'smooth'})"><span>🏠</span><small>Início</small></button>
+    <button onclick="openUnitModal()"><span>📍</span><small>Lojas</small></button>
+    <button onclick="openRecipeModal()"><span>📄</span><small>Receita</small></button>
+    <button onclick="toggleCart(true)" class="mobile-cart-btn"><span>🛒</span><small>Cesta (<b id="mobileCartCount">0</b>)</small></button>
+  </div>
+
+  <!-- MODAL UNIDADES -->
+  <div class="modal-backdrop" id="unitModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><h3>Escolha a Unidade Farmácias Francy</h3></div>
+        <button class="modal-close" onclick="closeUnitModal()">✕</button>
+      </div>
+      <div class="modal-unit-search">
+        <input type="text" id="unitSearchInput" placeholder="Buscar bairro ou cidade..." oninput="renderUnitModalList()" />
+      </div>
+      <div class="unit-modal-list" id="unitModalList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL RECEITA -->
+  <div class="modal-backdrop" id="recipeModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div><h3>Enviar Receita pelo WhatsApp</h3></div>
+        <button class="modal-close" onclick="closeRecipeModal()">✕</button>
+      </div>
+      <form onsubmit="submitRecipe(event)" class="recipe-form">
+        <label><span>Seu Nome</span><input type="text" id="recipeCustomerName" required placeholder="Ex: Maria Silva" /></label>
+        <label><span>Tipo de Receita</span>
+          <select id="recipeType">
+            <option value="Receita Simples">Receita Simples / Uso Contínuo</option>
+            <option value="Receita de Antibiótico">Receita de Antibiótico (2 vias)</option>
+            <option value="Receita Controlada">Receita Controlada</option>
+          </select>
+        </label>
+        <label><span>Observações</span><textarea id="recipeNotes" rows="2" placeholder="Ex: Cotar opção genérica..."></textarea></label>
+        <button type="submit" class="btn-whatsapp-full">Continuar no WhatsApp da Loja</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CARRINHO -->
+  <div class="cart-backdrop" id="cartBackdrop" onclick="toggleCart(false)"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div>
+        <h3>Sua Cesta Francy</h3>
+        <small>Loja: <strong id="cartUnitName">Torre (24 Horas)</strong> <a href="javascript:void(0)" onclick="openUnitModal()" style="color:var(--francy-red);font-weight:700;">trocar</a></small>
+      </div>
+      <button class="modal-close" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="free-shipping-bar">
+      <div id="freeShippingMsg">Faltam <strong>R$ 60,00</strong> para Frete Grátis!</div>
+      <div class="progress-track"><div class="progress-fill" id="freeShippingProgress"></div></div>
+    </div>
+    <div class="cart-items-list" id="cartItemsList"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="checkout-fields">
+        <input type="text" id="custName" placeholder="Seu nome completo *" />
+        <input type="text" id="custAddress" placeholder="Endereço completo (Rua, Nº, Bairro) *" />
+        <select id="payMethod">
+          <option value="Pix">Pagamento: Pix</option>
+          <option value="Cartão na Entrega">Cartão na Entrega</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </div>
+      <div class="total-row"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
+      <div class="total-row"><span>Entrega (<span id="cartDeliveryZone">Torre</span>)</span><span id="cartDeliveryFee">R$ 5,00</span></div>
+      <div class="total-row grand-total"><span>Total</span><span id="cartGrandTotal">R$ 0,00</span></div>
+      <button class="btn-whatsapp-full" style="margin-top:10px;" onclick="checkoutWhatsApp()">Finalizar Pedido no WhatsApp</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const UNITS = [
+      { id: 'torre', name: 'Torre (24 Horas)', city: 'João Pessoa', address: 'Av. Rui Barbosa, 645 - Torre', hours: 'Aberto 24 horas todos os dias', is24h: true, fee: 5.00, whatsapp: '5583999990001' },
+      { id: 'manaira', name: 'Manaíra (Próx. MAG Shopping)', city: 'João Pessoa', address: 'Av. Gov. Flávio Ribeiro Coutinho - Manaíra', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: '5583999990002' },
+      { id: 'bessa', name: 'Bessa', city: 'João Pessoa', address: 'Av. Gov. Argemiro de Figueiredo - Bessa', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: '5583999990003' },
+      { id: 'tambau', name: 'Tambaú', city: 'João Pessoa', address: 'Av. Nossa Sra. dos Navegantes - Tambaú', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: '5583999990004' },
+      { id: 'miramar', name: 'Miramar', city: 'João Pessoa', address: 'Av. Epitácio Pessoa - Miramar', hours: 'Seg a Sáb: 07h às 22h | Dom: 08h às 20h', is24h: false, fee: 5.00, whatsapp: '5583999990005' },
+      { id: 'cristo', name: 'Cristo Redentor', city: 'João Pessoa', address: 'Rua Horácio Trajano de Oliveira - Cristo', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990006' },
+      { id: 'valentina', name: 'Valentina Figueiredo', city: 'João Pessoa', address: 'Rua Mariângela Lucena Peixoto - Valentina', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: '5583999990007' },
+      { id: 'geisel', name: 'Ernesto Geisel', city: 'João Pessoa', address: 'Av. Valdemar Galdino Naziazeno - Geisel', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990008' },
+      { id: 'aguafria', name: 'Água Fria / Bancários', city: 'João Pessoa', address: 'Av. Diógenes Chianca - Água Fria', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990009' },
+      { id: 'ernani', name: 'Ernani Sátiro', city: 'João Pessoa', address: 'Av. Cruz das Armas / Ernani Sátiro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 5.00, whatsapp: '5583999990010' },
+      { id: 'colinas', name: 'Colinas do Sul', city: 'João Pessoa', address: 'Av. Principal - Colinas do Sul', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 6.00, whatsapp: '5583999990011' },
+      { id: 'intermares', name: 'Intermares', city: 'Cabedelo', address: 'Av. Mar Vermelho - Intermares', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 7.00, whatsapp: '5583999990012' },
+      { id: 'cabedelo', name: 'Centro Cabedelo', city: 'Cabedelo', address: 'Praça Getúlio Vargas - Centro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: '5583999990013' },
+      { id: 'tibiri', name: 'Tibiri II', city: 'Santa Rita', address: 'Av. Campina Grande - Tibiri', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: '5583999990014' }
+    ];
+
+    const PRODUCTS = [
+      { id: 1
