@@ -33,6 +33,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
@@ -44,7 +45,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 64px;
+      padding-bottom: 68px;
     }
 
     @media (min-width: 769px) {
@@ -91,6 +92,7 @@
       border-radius: 50%;
       background: #22c55e;
       box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      flex-shrink: 0;
     }
 
     .status-pill.closed {
@@ -156,7 +158,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(20, 28, 107, 0.96);
+      background: rgba(20, 28, 107, 0.97);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -370,9 +372,9 @@
 
     .hero-content h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-size: clamp(1.6rem, 3.2vw, 2.55rem);
       font-weight: 800;
-      line-height: 1.14;
+      line-height: 1.16;
       margin-bottom: 14px;
     }
 
@@ -396,6 +398,7 @@
     .btn-hero-red {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: var(--francy-red);
       color: #ffffff;
@@ -414,6 +417,7 @@
     .btn-hero-white {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: #ffffff;
       color: var(--francy-blue);
@@ -576,6 +580,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1rem;
+      flex-shrink: 0;
     }
 
     .stores-bar-left span {
@@ -599,12 +604,16 @@
       padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     /* CATEGORIAS */
     .categories-nav {
       background: #ffffff;
       border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 68px;
+      z-index: 35;
     }
 
     .categories-list {
@@ -612,8 +621,8 @@
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding-top: 11px;
-      padding-bottom: 11px;
+      padding-top: 10px;
+      padding-bottom: 10px;
       scrollbar-width: none;
     }
 
@@ -647,7 +656,7 @@
 
     /* CATÁLOGO */
     .catalog-section {
-      padding: 30px 0 42px;
+      padding: 28px 0 42px;
     }
 
     .catalog-header {
@@ -711,26 +720,28 @@
 
     .discount-badge {
       position: absolute;
-      top: 12px;
-      left: 12px;
+      top: 10px;
+      left: 10px;
       background: var(--francy-red);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.72rem;
-      padding: 3px 8px;
+      font-size: 0.7rem;
+      padding: 3px 7px;
       border-radius: 6px;
+      z-index: 2;
     }
 
     .generic-tag {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       background: #fef08a;
       color: #854d0e;
       font-weight: 800;
-      font-size: 0.68rem;
-      padding: 3px 7px;
+      font-size: 0.65rem;
+      padding: 3px 6px;
       border-radius: 6px;
+      z-index: 2;
     }
 
     .product-emoji-box {
@@ -745,7 +756,7 @@
     }
 
     .product-cat {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: var(--francy-blue);
       text-transform: uppercase;
@@ -771,13 +782,13 @@
 
     .old-price {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       text-decoration: line-through;
     }
 
     .current-price {
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--text);
     }
@@ -790,7 +801,7 @@
       background: var(--francy-blue);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: background 0.2s;
     }
@@ -823,7 +834,7 @@
 
     .qty-control span {
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--francy-blue);
     }
 
@@ -970,6 +981,7 @@
       color: var(--francy-blue);
       padding: 3px 8px;
       border-radius: 6px;
+      white-space: nowrap;
     }
 
     .unit-city-tag.is-24h {
@@ -996,7 +1008,7 @@
 
     .btn-unit-select,
     .btn-unit-map {
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 700;
@@ -1214,20 +1226,22 @@
     .modal-close {
       background: var(--bg);
       border: none;
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       cursor: pointer;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .modal-unit-search input {
       width: 100%;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       margin-bottom: 12px;
       font-family: inherit;
+      font-size: 0.9rem;
     }
 
     .unit-modal-list {
@@ -1270,11 +1284,11 @@
     .recipe-form input,
     .recipe-form select,
     .recipe-form textarea {
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 9px;
       border: 1px solid var(--border);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .recipe-tip {
@@ -1287,7 +1301,7 @@
 
     .btn-whatsapp-full {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border-radius: 10px;
       border: none;
       background: var(--whatsapp);
@@ -1306,10 +1320,10 @@
     .cart-drawer {
       position: fixed;
       top: 0;
-      right: -430px;
+      right: -105%;
       width: 100%;
-      max-width: 410px;
-      height: 100vh;
+      max-width: 420px;
+      height: 100dvh;
       background: #ffffff;
       z-index: 70;
       display: flex;
@@ -1323,7 +1337,7 @@
     }
 
     .cart-header {
-      padding: 18px;
+      padding: 16px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
@@ -1363,7 +1377,7 @@
     .cart-items-list {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 18px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1396,9 +1410,9 @@
     }
 
     .cart-mini-qty button {
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--bg);
       font-weight: 800;
@@ -1406,7 +1420,7 @@
     }
 
     .cart-footer {
-      padding: 16px 18px;
+      padding: 14px 18px;
       border-top: 1px solid var(--border);
       background: #f8fafc;
     }
@@ -1415,17 +1429,17 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .checkout-fields input,
     .checkout-fields select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 10px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       font-family: inherit;
-      font-size: 0.83rem;
+      font-size: 0.86rem;
       background: #ffffff;
     }
 
@@ -1436,14 +1450,14 @@
     }
 
     .cart-totals {
-      margin-bottom: 12px;
-      font-size: 0.85rem;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
     }
 
     .total-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .grand-total {
@@ -1461,9 +1475,10 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 60px;
+      height: 62px;
       background: #ffffff;
       border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
       display: none;
       grid-template-columns: repeat(4, 1fr);
       z-index: 45;
@@ -1479,30 +1494,40 @@
       gap: 2px;
       color: var(--text);
       font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .mobile-bottom-bar button span {
+      font-size: 1.15rem;
     }
 
     .mobile-cart-btn {
       color: var(--francy-red) !important;
-      font-weight: 700;
+      font-weight: 700 !important;
     }
 
     /* TOAST */
     .toast {
       position: fixed;
-      bottom: 74px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: var(--francy-blue-dark);
       color: #ffffff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s;
       z-index: 90;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .toast.show {
@@ -1510,31 +1535,299 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* RESPONSIVO */
+    /* =========================================================
+       OTIMIZAÇÃO COMPLETA PARA CELULAR (ESTILO APP NATIVO)
+       ========================================================= */
     @media (max-width: 980px) {
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 22px;
       }
       .footer-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 26px;
       }
     }
 
     @media (max-width: 768px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      /* Top bar compacta em uma linha */
+      .top-bar {
+        padding: 6px 0;
+      }
+      .top-bar-inner {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 6px;
+      }
+      .status-pill {
+        font-size: 0.68rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .ig-top-pill {
+        display: none;
+      }
+      .unit-selector-btn {
+        padding: 4px 9px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .unit-selector-btn .top-fee-sep,
+      .unit-selector-btn span:nth-of-type(3) {
+        display: none;
+      }
+
+      /* Header estilo App */
       .header-inner {
         flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .brand-logo-card {
+        padding: 4px 9px;
+        border-radius: 10px;
+      }
+      .francy-svg {
+        height: 34px;
+      }
+      .header-actions {
+        gap: 8px;
+      }
+      .btn-stores-link {
+        display: none;
+      }
+      .btn-recipe {
+        height: 38px;
+        padding: 0 11px;
+        font-size: 0.78rem;
+      }
+      .btn-recipe span {
+        display: inline;
+      }
+      .btn-cart {
+        height: 38px;
+        padding: 0 11px;
+        gap: 6px;
+      }
+      .cart-text-stack {
+        display: none;
       }
       .search-wrapper {
         order: 3;
         max-width: 100%;
         flex-basis: 100%;
       }
-      .btn-stores-link span,
-      .btn-recipe span,
-      .cart-text-stack {
+      .search-input {
+        height: 40px;
+        font-size: 0.85rem;
+        padding-left: 14px;
+      }
+      .search-submit-btn {
+        width: 30px;
+        height: 30px;
+      }
+
+      /* Categorias sticky logo abaixo do header mobile */
+      .categories-nav {
+        top: 108px;
+      }
+
+      /* Hero mobile */
+      .hero-section {
+        padding: 20px 0 24px;
+      }
+      .hero-pills {
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .hero-tag-red,
+      .hero-tag-glass {
+        font-size: 0.68rem;
+        padding: 4px 10px;
+      }
+      .hero-content h1 {
+        font-size: 1.52rem;
+        line-height: 1.2;
+        margin-bottom: 10px;
+      }
+      .hero-content p {
+        font-size: 0.86rem;
+        margin-bottom: 18px;
+      }
+      .hero-cta-group {
+        flex-direction: column;
+        gap: 9px;
+      }
+      .btn-hero-red,
+      .btn-hero-white {
+        width: 100%;
+        padding: 12px 16px;
+        font-size: 0.88rem;
+      }
+
+      /* Encarte panel mobile */
+      .hero-encarte-panel {
+        padding: 14px;
+        border-radius: 14px;
+      }
+      .encarte-white-card {
+        padding: 9px 10px;
+        gap: 10px;
+      }
+      .encarte-card-info strong {
+        font-size: 0.81rem;
+      }
+      .encarte-stores-bar {
+        padding: 9px 10px;
+      }
+      .stores-bar-left strong {
+        font-size: 0.76rem;
+      }
+
+      /* Catálogo em 2 COLUNAS no celular */
+      .catalog-section {
+        padding: 22px 0 32px;
+      }
+      .catalog-header h2 {
+        font-size: 1.22rem;
+      }
+      .catalog-header p {
+        font-size: 0.8rem;
+      }
+      .sort-box {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .sort-box select {
+        flex: 1;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .product-card {
+        padding: 11px;
+        border-radius: 12px;
+      }
+      .discount-badge {
+        top: 8px;
+        left: 8px;
+        font-size: 0.64rem;
+        padding: 2px 6px;
+      }
+      .generic-tag {
+        top: 8px;
+        right: 8px;
+        font-size: 0.58rem;
+        padding: 2px 5px;
+      }
+      .product-emoji-box {
+        height: 82px;
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+      }
+      .product-cat {
+        font-size: 0.62rem;
+      }
+      .product-title {
+        font-size: 0.82rem;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .product-sub {
+        font-size: 0.7rem;
+        margin-bottom: 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .price-block {
+        margin-bottom: 8px;
+      }
+      .old-price {
+        font-size: 0.7rem;
+      }
+      .current-price {
+        font-size: 1.05rem;
+      }
+      .btn-add-cart,
+      .qty-control {
+        height: 35px;
+        font-size: 0.78rem;
+        border-radius: 8px;
+      }
+      .qty-control button {
+        width: 32px;
+      }
+
+      /* Serviços & Unidades mobile */
+      .services-section,
+      .units-section {
+        padding: 32px 0;
+      }
+      .section-heading h2 {
+        font-size: 1.3rem;
+      }
+      .city-filter-bar {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .city-filter-bar::-webkit-scrollbar {
         display: none;
       }
+      .city-chip {
+        white-space: nowrap;
+        padding: 7px 13px;
+        font-size: 0.78rem;
+      }
+      .units-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      /* Footer mobile */
+      .main-footer {
+        padding-top: 32px;
+      }
+      .footer-ig-btn {
+        width: 100%;
+      }
+      .anvisa-pill {
+        font-size: 0.68rem;
+        padding: 7px 14px;
+        border-radius: 12px;
+      }
+
+      /* Modal como bottom-sheet no celular */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .modal-box {
+        border-radius: 20px 20px 0 0;
+        max-height: 85dvh;
+        padding: 20px 16px 26px;
+      }
+
+      /* Carrinho 100% tela no celular */
+      .cart-drawer {
+        max-width: 100%;
+      }
+
       .mobile-bottom-bar {
         display: grid;
       }
@@ -1592,7 +1885,7 @@
         </a>
 
         <div class="search-wrapper">
-          <input type="text" id="searchInput" class="search-input" placeholder="Busque por medicamento, genérico, princípio ativo ou dermocosmético..." oninput="handleSearch()" />
+          <input type="text" id="searchInput" class="search-input" placeholder="Busque por medicamento, genérico, princípio ativo..." oninput="handleSearch()" />
           <button id="clearSearchBtn" class="clear-search" onclick="clearSearch()" title="Limpar busca">✕</button>
           <button class="search-submit-btn" onclick="handleSearch()" aria-label="Pesquisar">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -1607,7 +1900,7 @@
 
           <button class="btn-recipe" onclick="openRecipeModal()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            <span>Enviar Receita</span>
+            <span>Receita</span>
           </button>
 
           <button class="btn-cart" onclick="toggleCart(true)" aria-label="Abrir cesta de compras">
@@ -1777,680 +2070,4 @@
       <div class="city-filter-bar">
         <button class="city-chip active" onclick="filterUnits('Todas', this)">Todas as Lojas (14)</button>
         <button class="city-chip" onclick="filterUnits('João Pessoa', this)">João Pessoa (11)</button>
-        <button class="city-chip" onclick="filterUnits('Cabedelo', this)">Cabedelo (2)</button>
-        <button class="city-chip" onclick="filterUnits('Santa Rita', this)">Santa Rita (1)</button>
-      </div>
-
-      <div class="units-grid" id="unitsGrid"></div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="main-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="footer-logo-box">
-          <svg class="francy-svg-footer" viewBox="0 0 330 68" xmlns="http://www.w3.org/2000/svg">
-            <g transform="skewX(-12) translate(16, 4)">
-              <rect x="0" y="0" width="96" height="58" rx="12" fill="#FFFFFF" stroke="#182078" stroke-width="3.5"/>
-              <rect x="24" y="9" width="22" height="11" rx="2" fill="#182078"/>
-              <rect x="50" y="9" width="22" height="11" rx="2" fill="#182078"/>
-              <rect x="8" y="23" width="22" height="11" rx="2" fill="#182078"/>
-              <rect x="34" y="23" width="24" height="11" rx="2" fill="#E31E24"/>
-              <rect x="62" y="23" width="24" height="11" rx="2" fill="#E31E24"/>
-              <rect x="24" y="37" width="22" height="11" rx="2" fill="#E31E24"/>
-              <rect x="50" y="37" width="22" height="11" rx="2" fill="#182078"/>
-            </g>
-            <text x="122" y="18" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11.5" letter-spacing="3.5" fill="#182078">FARMÁCIAS</text>
-            <text x="118" y="47" font-family="'Plus Jakarta Sans', sans-serif" font-style="italic" font-weight="800" font-size="37" letter-spacing="-1" fill="#182078">Francy</text>
-            <text x="214" y="60.5" text-anchor="middle" font-family="'Inter', sans-serif" font-weight="800" font-size="8.5" letter-spacing="1.8" fill="#E31E24">CREDIBILIDADE POPULAR</text>
-          </svg>
-        </div>
-        <p>Rede paraibana presente em João Pessoa, Cabedelo e Santa Rita levando saúde, atendimento humanizado e economia real para toda a família.</p>
-        <a href="https://www.instagram.com/farmaciasfrancy/" target="_blank" rel="noopener noreferrer" class="footer-ig-btn">
-          Siga @farmaciasfrancy no Instagram
-        </a>
-      </div>
-
-      <div class="footer-col-links">
-        <h4>LINKS RÁPIDOS &amp; PLANTÃO</h4>
-        <div class="footer-plantao-line green-line">
-          <span>🕒</span>
-          <strong>Unidade Torre: Plantão 24 Horas (Todos os dias)</strong>
-        </div>
-        <div class="footer-plantao-line">
-          <span>🏪</span>
-          <span>Demais Unidades: 07h00 às 22h00</span>
-        </div>
-        <div class="footer-inline-links">
-          <a href="#catalogo" onclick="selectCategory('Ofertas')">Ofertas do Encarte</a>
-          <span>•</span>
-          <a href="#unidades">Nossas 14 Lojas</a>
-          <span>•</span>
-          <a href="javascript:void(0)" onclick="openRecipeModal()">Enviar Receita</a>
-        </div>
-      </div>
-
-      <div class="footer-col-pay">
-        <h4>PAGAMENTO NA ENTREGA</h4>
-        <div class="pay-badges-wrap">
-          <span class="pay-badge">Pix Instantâneo</span>
-          <span class="pay-badge">Cartão Crédito / Débito</span>
-          <span class="pay-badge">Dinheiro (com troco)</span>
-        </div>
-        <p class="pharmacist-note">
-          Farmacêutico Responsável Técnico presente durante todo o horário de funcionamento das filiais.
-        </p>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container">
-        <div class="anvisa-pill">SE PERSISTIREM OS SINTOMAS, O MÉDICO DEVERÁ SER CONSULTADO.</div>
-        <p class="copyright-line">Medicamentos sujeitos à prescrição médica somente serão dispensados mediante apresentação da receita válida. As imagens são meramente ilustrativas. © 2026 Farmácias Francy - Credibilidade Popular.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- BARRA FIXA MOBILE -->
-  <div class="mobile-bottom-bar">
-    <button onclick="window.scrollTo({top:0, behavior:'smooth'})">
-      <span>🏠</span>
-      <small>Início</small>
-    </button>
-    <button onclick="openUnitModal()">
-      <span>📍</span>
-      <small>Lojas</small>
-    </button>
-    <button onclick="openRecipeModal()">
-      <span>📄</span>
-      <small>Receita</small>
-    </button>
-    <button onclick="toggleCart(true)" class="mobile-cart-btn">
-      <span>🛒</span>
-      <small>Cesta (<b id="mobileCartCount">0</b>)</small>
-    </button>
-  </div>
-
-  <!-- MODAL DE SELEÇÃO DE UNIDADE -->
-  <div class="modal-backdrop" id="unitModal">
-    <div class="modal-box modal-units">
-      <div class="modal-header">
-        <div>
-          <h3>Escolha a Unidade Farmácias Francy</h3>
-          <p>Seu pedido será enviado direto para o WhatsApp da loja selecionada</p>
-        </div>
-        <button class="modal-close" onclick="closeUnitModal()">✕</button>
-      </div>
-      <div class="modal-unit-search">
-        <input type="text" id="unitSearchInput" placeholder="Filtrar por bairro ou cidade (ex: Torre, Manaíra, Valentina, Cabedelo)..." oninput="renderUnitModalList()" />
-      </div>
-      <div class="unit-modal-list" id="unitModalList"></div>
-    </div>
-  </div>
-
-  <!-- MODAL DE ENVIO DE RECEITA -->
-  <div class="modal-backdrop" id="recipeModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3>Enviar Receita pelo WhatsApp</h3>
-          <p>Atendimento direto com o balcão da unidade <strong id="recipeUnitLabel">Torre (24 Horas)</strong></p>
-        </div>
-        <button class="modal-close" onclick="closeRecipeModal()">✕</button>
-      </div>
-      <form onsubmit="submitRecipe(event)" class="recipe-form">
-        <label>
-          <span>Seu Nome</span>
-          <input type="text" id="recipeCustomerName" required placeholder="Ex: Maria Silva" />
-        </label>
-        <label>
-          <span>Tipo de Receita / Solicitação</span>
-          <select id="recipeType">
-            <option value="Receita Simples / Uso Contínuo">Receita Simples / Uso Contínuo</option>
-            <option value="Receita de Antibiótico (2 vias)">Receita de Antibiótico (Retenção de 2ª via)</option>
-            <option value="Receita Controlada (Azul / Amarela / Branca)">Receita Controlada (Notificação)</option>
-            <option value="Orçamento de Lista de Medicamentos">Orçamento de Lista de Medicamentos</option>
-          </select>
-        </label>
-        <label>
-          <span>Observações (opcional)</span>
-          <textarea id="recipeNotes" rows="3" placeholder="Ex: Gostaria de cotar na opção genérica e entrega no bairro..."></textarea>
-        </label>
-        <div class="recipe-tip">
-          💡 Ao clicar abaixo, abriremos o WhatsApp da unidade selecionada. Basta anexar a foto da receita na conversa!
-        </div>
-        <button type="submit" class="btn-whatsapp-full">
-          Continuar no WhatsApp da Loja
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- DRAWER DO CARRINHO -->
-  <div class="cart-backdrop" id="cartBackdrop" onclick="toggleCart(false)"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Cesta de Compras">
-    <div class="cart-header">
-      <div>
-        <h3>Sua Cesta Francy</h3>
-        <small>Loja: <strong id="cartUnitName">Torre (24 Horas)</strong> <a href="javascript:void(0)" onclick="openUnitModal()">trocar</a></small>
-      </div>
-      <button class="modal-close" onclick="toggleCart(false)">✕</button>
-    </div>
-
-    <div class="free-shipping-bar">
-      <div class="shipping-msg" id="freeShippingMsg">Faltam <strong>R$ 60,00</strong> para Frete Grátis!</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="freeShippingProgress"></div>
-      </div>
-    </div>
-
-    <div class="cart-items-list" id="cartItemsList"></div>
-
-    <div class="cart-footer" id="cartFooter">
-      <div class="checkout-fields">
-        <input type="text" id="custName" placeholder="Seu nome completo *" />
-        <input type="text" id="custAddress" placeholder="Endereço completo (Rua, Nº, Bairro, Ponto de ref.) *" />
-        <div class="pay-row">
-          <select id="payMethod" onchange="toggleChangeInput()">
-            <option value="Pix">Pagamento: Pix</option>
-            <option value="Cartão de Crédito/Débito (Maquininha)">Cartão na Entrega</option>
-            <option value="Dinheiro">Dinheiro</option>
-          </select>
-          <input type="text" id="cashChange" placeholder="Troco para quanto?" style="display:none;" />
-        </div>
-      </div>
-
-      <div class="cart-totals">
-        <div class="total-row">
-          <span>Subtotal</span>
-          <span id="cartSubtotal">R$ 0,00</span>
-        </div>
-        <div class="total-row">
-          <span>Taxa de Entrega (<span id="cartDeliveryZone">Torre</span>)</span>
-          <span id="cartDeliveryFee">R$ 5,00</span>
-        </div>
-        <div class="total-row grand-total">
-          <span>Total do Pedido</span>
-          <span id="cartGrandTotal">R$ 0,00</span>
-        </div>
-      </div>
-
-      <button class="btn-whatsapp-full" onclick="checkoutWhatsApp()">
-        Finalizar Pedido no WhatsApp
-      </button>
-    </div>
-  </aside>
-
-  <!-- TOAST -->
-  <div class="toast" id="toast"></div>
-
-  <script>
-    // UNIDADES REAIS DA REDE FARMÁCIAS FRANCY (GRANDE JOÃO PESSOA)
-    const UNITS = [
-      { id: 'torre', name: 'Torre (24 Horas)', city: 'João Pessoa', address: 'Av. Rui Barbosa, 645 - Torre', hours: 'Aberto 24 horas todos os dias', is24h: true, fee: 5.00, whatsapp: '5583999990001' },
-      { id: 'manaira', name: 'Manaíra (Próx. MAG Shopping)', city: 'João Pessoa', address: 'Av. Gov. Flávio Ribeiro Coutinho - Manaíra', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: '5583999990002' },
-      { id: 'bessa', name: 'Bessa', city: 'João Pessoa', address: 'Av. Gov. Argemiro de Figueiredo - Bessa', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: '5583999990003' },
-      { id: 'tambau', name: 'Tambaú', city: 'João Pessoa', address: 'Av. Nossa Sra. dos Navegantes - Tambaú', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: '5583999990004' },
-      { id: 'miramar', name: 'Miramar', city: 'João Pessoa', address: 'Av. Epitácio Pessoa - Miramar', hours: 'Seg a Sáb: 07h às 22h | Dom: 08h às 20h', is24h: false, fee: 5.00, whatsapp: '5583999990005' },
-      { id: 'cristo', name: 'Cristo Redentor', city: 'João Pessoa', address: 'Rua Horácio Trajano de Oliveira - Cristo', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990006' },
-      { id: 'valentina', name: 'Valentina Figueiredo', city: 'João Pessoa', address: 'Rua Mariângela Lucena Peixoto - Valentina', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: '5583999990007' },
-      { id: 'geisel', name: 'Ernesto Geisel', city: 'João Pessoa', address: 'Av. Valdemar Galdino Naziazeno - Geisel', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990008' },
-      { id: 'aguafria', name: 'Água Fria / Bancários', city: 'João Pessoa', address: 'Av. Diógenes Chianca - Água Fria', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990009' },
-      { id: 'ernani', name: 'Ernani Sátiro', city: 'João Pessoa', address: 'Av. Cruz das Armas / Ernani Sátiro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 5.00, whatsapp: '5583999990010' },
-      { id: 'colinas', name: 'Colinas do Sul', city: 'João Pessoa', address: 'Av. Principal - Colinas do Sul', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 6.00, whatsapp: '5583999990011' },
-      { id: 'intermares', name: 'Intermares', city: 'Cabedelo', address: 'Av. Mar Vermelho - Intermares', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 7.00, whatsapp: '5583999990012' },
-      { id: 'cabedelo', name: 'Centro Cabedelo', city: 'Cabedelo', address: 'Praça Getúlio Vargas - Centro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: '5583999990013' },
-      { id: 'tibiri', name: 'Tibiri II', city: 'Santa Rita', address: 'Av. Campina Grande - Tibiri', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: '5583999990014' }
-    ];
-
-    // CATÁLOGO DE PRODUTOS
-    const PRODUCTS = [
-      { id: 1, name: 'Dipirona Monoidratada 1g', sub: 'Genérico • Caixa com 10 comprimidos', category: 'Dor e Febre', price: 6.90, oldPrice: 12.50, emoji: '💊', generic: true, featured: true },
-      { id: 2, name: 'Paracetamol 750mg', sub: 'Genérico • Caixa com 20 comprimidos', category: 'Dor e Febre', price: 8.50, oldPrice: 14.90, emoji: '💊', generic: true, featured: true },
-      { id: 3, name: 'Ibuprofeno 600mg', sub: 'Genérico • Caixa com 20 comprimidos', category: 'Dor e Febre', price: 11.90, oldPrice: 19.80, emoji: '💊', generic: true, featured: false },
-      { id: 4, name: 'Dorflex Analgésico e Relaxante', sub: 'Sanofi • Cartela com 36 comprimidos', category: 'Dor e Febre', price: 21.90, oldPrice: 27.50, emoji: '🩹', generic: false, featured: true },
-      { id: 5, name: 'Losartana Potássica 50mg', sub: 'Genérico • 30 comprimidos (Uso contínuo)', category: 'Genéricos', price: 5.49, oldPrice: 13.90, emoji: '❤️', generic: true, featured: true },
-      { id: 6, name: 'Simeticona 125mg Cápsulas', sub: 'Genérico • Alívio de gases • 10 cápsulas', category: 'Genéricos', price: 7.90, oldPrice: 14.00, emoji: '💊', generic: true, featured: false },
-      { id: 7, name: 'Loratadina 10mg Antialérgico', sub: 'Genérico • Não dá sono • 12 comprimidos', category: 'Genéricos', price: 6.49, oldPrice: 12.90, emoji: '🌿', generic: true, featured: true },
-      { id: 8, name: 'Omeprazol 20mg 28 Cápsulas', sub: 'Genérico • Protetor gástrico', category: 'Genéricos', price: 9.90, oldPrice: 18.50, emoji: '💊', generic: true, featured: false },
-      { id: 9, name: 'Protetor Solar Facial FPS 60', sub: 'Toque Seco Oil Control • 50g', category: 'Dermocosméticos', price: 49.90, oldPrice: 68.90, emoji: '☀️', generic: false, featured: true },
-      { id: 10, name: 'Gel de Limpeza Facial Profunda', sub: 'Pele mista a oleosa • 150g', category: 'Dermocosméticos', price: 36.90, oldPrice: 48.00, emoji: '🧴', generic: false, featured: false },
-      { id: 11, name: 'Hidratante Corporal Reparador', sub: 'Com Ceramidas e Ácido Hialurônico • 200ml', category: 'Dermocosméticos', price: 44.90, oldPrice: 59.90, emoji: '💧', generic: false, featured: true },
-      { id: 12, name: 'Vitamina C 1g + Zinco Efervescente', sub: 'Imunidade • Tubo com 10 comprimidos', category: 'Vitaminas', price: 14.90, oldPrice: 22.90, emoji: '🍊', generic: false, featured: true },
-      { id: 13, name: 'Polivitamínico A a Z Completo', sub: 'Energia e disposição • 60 cápsulas', category: 'Vitaminas', price: 29.90, oldPrice: 44.90, emoji: '⚡', generic: false, featured: false },
-      { id: 14, name: 'Fralda Descartável Confort Sec G', sub: 'Pacote Mega • 48 unidades', category: 'Infantil', price: 54.90, oldPrice: 69.90, emoji: '👶', generic: false, featured: true },
-      { id: 15, name: 'Lenços Umedecidos Recém-Nascido', sub: 'Sem álcool etílico • 96 unidades', category: 'Infantil', price: 13.90, oldPrice: 19.50, emoji: '🧻', generic: false, featured: false },
-      { id: 16, name: 'Escova Dental Macia Leve 3 Pague 2', sub: 'Cerdas arredondadas • Pack econômico', category: 'Higiene', price: 15.90, oldPrice: 23.90, emoji: '🪥', generic: false, featured: false },
-      { id: 17, name: 'Desodorante Antitranspirante Aerosol', sub: 'Proteção 48h sem álcool • 150ml', category: 'Higiene', price: 12.90, oldPrice: 17.90, emoji: '✨', generic: false, featured: false },
-      { id: 18, name: 'Xarope Expectorante Mel e Guaco', sub: 'Alívio da tosse • Frasco 120ml', category: 'Gripes e Resfriados', price: 18.90, oldPrice: 26.50, emoji: '🍯', generic: false, featured: true }
-    ];
-
-    const CATEGORIES = [
-      'Todos',
-      'Ofertas',
-      'Genéricos',
-      'Dor e Febre',
-      'Gripes e Resfriados',
-      'Dermocosméticos',
-      'Vitaminas',
-      'Infantil',
-      'Higiene'
-    ];
-
-    // ESTADO DA APLICAÇÃO
-    let selectedUnit = UNITS[0];
-    let activeCategory = 'Todos';
-    let searchQuery = '';
-    let cart = {};
-    let unitCityFilter = 'Todas';
-
-    const FREE_SHIPPING_GOAL = 60.00;
-
-    function formatBRL(val) {
-      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 2500);
-    }
-
-    // HORÁRIO EM TEMPO REAL
-    function updateStoreStatus() {
-      const pill = document.getElementById('statusPill');
-      const text = document.getElementById('statusText');
-      const heroBadge = document.getElementById('heroUnitBadge');
-      const hour = new Date().getHours();
-
-      if (selectedUnit.is24h) {
-        pill.classList.remove('closed');
-        text.textContent = 'PLANTÃO 24H • ABERTA AGORA (Torre)';
-        heroBadge.textContent = '🕒 Unidade Torre Aberta 24h';
-        return;
-      }
-
-      if (hour >= 7 && hour < 22) {
-        pill.classList.remove('closed');
-        text.textContent = `ABERTA AGORA • ${selectedUnit.name.toUpperCase()} (Entrega até 45 min)`;
-        heroBadge.textContent = `🕒 Unidade ${selectedUnit.name} Aberta Agora`;
-      } else {
-        pill.classList.add('closed');
-        text.textContent = `FECHADA AGORA • Peça na unidade Torre 24h`;
-        heroBadge.textContent = `🕒 Unidade ${selectedUnit.name} (07h às 22h)`;
-      }
-    }
-
-    // CATEGORIAS
-    function renderCategories() {
-      const container = document.getElementById('categoriesContainer');
-      container.innerHTML = CATEGORIES.map(cat => `
-        <button class="cat-pill ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
-          ${cat}
-        </button>
-      `).join('');
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderProducts();
-    }
-
-    // BUSCA
-    function handleSearch() {
-      const input = document.getElementById('searchInput');
-      searchQuery = input.value.trim().toLowerCase();
-      document.getElementById('clearSearchBtn').style.display = searchQuery ? 'block' : 'none';
-      renderProducts();
-    }
-
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      searchQuery = '';
-      document.getElementById('clearSearchBtn').style.display = 'none';
-      renderProducts();
-    }
-
-    // PRODUTOS
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const sortBy = document.getElementById('sortSelect').value;
-
-      let list = PRODUCTS.filter(p => {
-        const matchSearch = !searchQuery ||
-          p.name.toLowerCase().includes(searchQuery) ||
-          p.sub.toLowerCase().includes(searchQuery) ||
-          p.category.toLowerCase().includes(searchQuery);
-
-        let matchCat = true;
-        if (activeCategory === 'Ofertas') {
-          matchCat = (p.oldPrice - p.price) / p.oldPrice >= 0.30;
-        } else if (activeCategory !== 'Todos') {
-          matchCat = p.category === activeCategory;
-        }
-        return matchSearch && matchCat;
-      });
-
-      if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
-      if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
-      if (sortBy === 'discount') {
-        list.sort((a, b) => ((b.oldPrice - b.price) / b.oldPrice) - ((a.oldPrice - a.price) / a.oldPrice));
-      }
-
-      document.getElementById('catalogTitle').textContent =
-        searchQuery ? `Resultados para "${searchQuery}"` :
-        activeCategory === 'Todos' ? 'Ofertas e Mais Vendidos' : activeCategory;
-
-      if (!list.length) {
-        grid.innerHTML = `
-          <div style="grid-column: 1/-1; text-align:center; padding: 36px; background:#fff; border-radius:14px;">
-            <p style="font-weight:700; margin-bottom:8px;">Nenhum item encontrado com esse termo.</p>
-            <button class="btn-recipe" onclick="openRecipeModal()">Enviar foto da receita pelo WhatsApp</button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = list.map(p => {
-        const discount = Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
-        const qty = cart[p.id] || 0;
-
-        return `
-          <article class="product-card">
-            ${discount > 0 ? `<span class="discount-badge">-${discount}%</span>` : ''}
-            ${p.generic ? `<span class="generic-tag">GENÉRICO</span>` : ''}
-            <div>
-              <div class="product-emoji-box">${p.emoji}</div>
-              <span class="product-cat">${p.category}</span>
-              <h3 class="product-title">${p.name}</h3>
-              <p class="product-sub">${p.sub}</p>
-            </div>
-            <div>
-              <div class="price-block">
-                <span class="old-price">De ${formatBRL(p.oldPrice)}</span>
-                <span class="current-price">${formatBRL(p.price)}</span>
-              </div>
-              ${qty === 0
-                ? `<button class="btn-add-cart" onclick="addToCart(${p.id})">+ Adicionar à Cesta</button>`
-                : `<div class="qty-control">
-                    <button onclick="changeQty(${p.id}, -1)">−</button>
-                    <span>${qty} na cesta</span>
-                    <button onclick="changeQty(${p.id}, 1)">+</button>
-                  </div>`
-              }
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // CARRINHO
-    function addToCart(id) {
-      cart[id] = (cart[id] || 0) + 1;
-      renderProducts();
-      updateCartUI();
-      const prod = PRODUCTS.find(p => p.id === id);
-      showToast(`${prod.name} adicionado à cesta!`);
-    }
-
-    function changeQty(id, delta) {
-      const next = (cart[id] || 0) + delta;
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
-      renderProducts();
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const entries = Object.entries(cart);
-      const totalItems = entries.reduce((sum, [, q]) => sum + q, 0);
-      const subtotal = entries.reduce((sum, [idStr, q]) => {
-        const p = PRODUCTS.find(item => item.id === Number(idStr));
-        return sum + (p.price * q);
-      }, 0);
-
-      document.getElementById('cartCountBadge').textContent = totalItems;
-      document.getElementById('mobileCartCount').textContent = totalItems;
-      document.getElementById('headerCartTotal').textContent = formatBRL(subtotal);
-
-      const listEl = document.getElementById('cartItemsList');
-      const footerEl = document.getElementById('cartFooter');
-
-      if (!entries.length) {
-        listEl.innerHTML = `
-          <div style="text-align:center; padding: 40px 12px; color: var(--muted);">
-            <div style="font-size:2.4rem; margin-bottom:8px;">🛒</div>
-            <p><strong>Sua cesta está vazia</strong></p>
-            <p style="font-size:0.83rem;">Adicione medicamentos ou ofertas do encarte para pedir pelo WhatsApp.</p>
-          </div>
-        `;
-        footerEl.style.display = 'none';
-        document.getElementById('freeShippingMsg').innerHTML = `Frete grátis acima de <strong>${formatBRL(FREE_SHIPPING_GOAL)}</strong>!`;
-        document.getElementById('freeShippingProgress').style.width = '0%';
-        return;
-      }
-
-      footerEl.style.display = 'block';
-
-      listEl.innerHTML = entries.map(([idStr, qty]) => {
-        const p = PRODUCTS.find(item => item.id === Number(idStr));
-        const lineTotal = p.price * qty;
-        return `
-          <div class="cart-item-row">
-            <div class="cart-item-info">
-              <strong>${p.name}</strong>
-              <span>${formatBRL(lineTotal)} (${qty}x ${formatBRL(p.price)})</span>
-            </div>
-            <div class="cart-mini-qty">
-              <button onclick="changeQty(${p.id}, -1)">−</button>
-              <b>${qty}</b>
-              <button onclick="changeQty(${p.id}, 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const remaining = Math.max(0, FREE_SHIPPING_GOAL - subtotal);
-      const pct = Math.min(100, (subtotal / FREE_SHIPPING_GOAL) * 100);
-      document.getElementById('freeShippingProgress').style.width = `${pct}%`;
-
-      const fee = subtotal >= FREE_SHIPPING_GOAL ? 0 : selectedUnit.fee;
-      document.getElementById('freeShippingMsg').innerHTML = remaining === 0
-        ? '🎉 Parabéns! Você ganhou <strong>Frete Grátis</strong> neste pedido!'
-        : `Faltam <strong>${formatBRL(remaining)}</strong> para <strong>Frete Grátis</strong>!`;
-
-      document.getElementById('cartSubtotal').textContent = formatBRL(subtotal);
-      document.getElementById('cartDeliveryZone').textContent = selectedUnit.name;
-      document.getElementById('cartDeliveryFee').textContent = fee === 0 ? 'GRÁTIS' : formatBRL(fee);
-      document.getElementById('cartGrandTotal').textContent = formatBRL(subtotal + fee);
-    }
-
-    function toggleCart(open) {
-      document.getElementById('cartDrawer').classList.toggle('open', open);
-      document.getElementById('cartBackdrop').classList.toggle('open', open);
-    }
-
-    function toggleChangeInput() {
-      const pay = document.getElementById('payMethod').value;
-      document.getElementById('cashChange').style.display = pay === 'Dinheiro' ? 'block' : 'none';
-    }
-
-    function checkoutWhatsApp() {
-      const name = document.getElementById('custName').value.trim();
-      const address = document.getElementById('custAddress').value.trim();
-      const pay = document.getElementById('payMethod').value;
-      const change = document.getElementById('cashChange').value.trim();
-
-      if (!name || !address) {
-        showToast('Preencha seu nome e endereço para entrega.');
-        return;
-      }
-
-      let subtotal = 0;
-      const lines = Object.entries(cart).map(([idStr, qty]) => {
-        const p = PRODUCTS.find(item => item.id === Number(idStr));
-        const total = p.price * qty;
-        subtotal += total;
-        return `• ${qty}x ${p.name} — ${formatBRL(total)}`;
-      });
-
-      const fee = subtotal >= FREE_SHIPPING_GOAL ? 0 : selectedUnit.fee;
-      const grandTotal = subtotal + fee;
-
-      const msg = [
-        `*NOVO PEDIDO — FARMÁCIAS FRANCY*`,
-        `*Unidade:* ${selectedUnit.name} (${selectedUnit.city})`,
-        ``,
-        `*Itens do Pedido:*`,
-        ...lines,
-        ``,
-        `*Subtotal:* ${formatBRL(subtotal)}`,
-        `*Taxa de Entrega:* ${fee === 0 ? 'GRÁTIS' : formatBRL(fee)}`,
-        `*Total:* ${formatBRL(grandTotal)}`,
-        ``,
-        `*Cliente:* ${name}`,
-        `*Endereço:* ${address}`,
-        `*Pagamento:* ${pay}${pay === 'Dinheiro' && change ? ` (Troco para ${change})` : ''}`
-      ].join('\n');
-
-      window.open(`https://wa.me/${selectedUnit.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    // UNIDADES
-    function selectUnit(unitId) {
-      const found = UNITS.find(u => u.id === unitId);
-      if (!found) return;
-      selectedUnit = found;
-
-      document.getElementById('topUnitName').textContent = selectedUnit.name;
-      document.getElementById('topUnitFee').textContent = formatBRL(selectedUnit.fee);
-      document.getElementById('heroUnitText').textContent = selectedUnit.name;
-      document.getElementById('catalogUnitSpan').textContent = selectedUnit.name;
-      document.getElementById('cartUnitName').textContent = selectedUnit.name;
-      document.getElementById('recipeUnitLabel').textContent = selectedUnit.name;
-
-      updateStoreStatus();
-      updateCartUI();
-      renderUnitsGrid();
-      closeUnitModal();
-      showToast(`Unidade alterada para ${selectedUnit.name}`);
-    }
-
-    function openUnitModal() {
-      document.getElementById('unitModal').classList.add('open');
-      renderUnitModalList();
-    }
-
-    function closeUnitModal() {
-      document.getElementById('unitModal').classList.remove('open');
-    }
-
-    function renderUnitModalList() {
-      const q = document.getElementById('unitSearchInput').value.trim().toLowerCase();
-      const filtered = UNITS.filter(u =>
-        u.name.toLowerCase().includes(q) ||
-        u.city.toLowerCase().includes(q) ||
-        u.address.toLowerCase().includes(q)
-      );
-
-      document.getElementById('unitModalList').innerHTML = filtered.map(u => `
-        <div class="unit-option ${u.id === selectedUnit.id ? 'active' : ''}" onclick="selectUnit('${u.id}')">
-          <div>
-            <strong>${u.name}</strong> <small style="color:var(--muted);">(${u.city})</small>
-            <div style="font-size:0.78rem; color:var(--muted);">${u.address}</div>
-          </div>
-          <div style="text-align:right; font-size:0.78rem;">
-            <strong style="color:var(--francy-blue);">Entrega ${formatBRL(u.fee)}</strong>
-            <div>${u.is24h ? '24 Horas' : 'Loja Física'}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function filterUnits(city, btn) {
-      unitCityFilter = city;
-      document.querySelectorAll('.city-chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderUnitsGrid();
-    }
-
-    function renderUnitsGrid() {
-      const grid = document.getElementById('unitsGrid');
-      const list = unitCityFilter === 'Todas'
-        ? UNITS
-        : UNITS.filter(u => u.city === unitCityFilter);
-
-      grid.innerHTML = list.map(u => {
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Farmácias Francy ' + u.address + ' ' + u.city)}`;
-        return `
-          <div class="unit-card ${u.id === selectedUnit.id ? 'selected' : ''}">
-            <div>
-              <div class="unit-card-top">
-                <h3>${u.name}</h3>
-                <span class="unit-city-tag ${u.is24h ? 'is-24h' : ''}">${u.is24h ? 'PLANTÃO 24H' : u.city}</span>
-              </div>
-              <p class="unit-address" style="margin-top:6px;">${u.address}</p>
-            </div>
-            <div class="unit-meta">🕒 ${u.hours} • Entrega: ${formatBRL(u.fee)}</div>
-            <div class="unit-actions">
-              <button class="btn-unit-select" onclick="selectUnit('${u.id}')">
-                ${u.id === selectedUnit.id ? '✓ Loja Selecionada' : 'Comprar Nesta Loja'}
-              </button>
-              <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-unit-map">Ver no Mapa</a>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // RECEITA E SERVIÇOS
-    function openRecipeModal() {
-      document.getElementById('recipeModal').classList.add('open');
-    }
-
-    function closeRecipeModal() {
-      document.getElementById('recipeModal').classList.remove('open');
-    }
-
-    function submitRecipe(e) {
-      e.preventDefault();
-      const name = document.getElementById('recipeCustomerName').value.trim();
-      const type = document.getElementById('recipeType').value;
-      const notes = document.getElementById('recipeNotes').value.trim();
-
-      const msg = [
-        `*ENVIO DE RECEITA — FARMÁCIAS FRANCY*`,
-        `*Unidade:* ${selectedUnit.name}`,
-        `*Cliente:* ${name}`,
-        `*Tipo:* ${type}`,
-        notes ? `*Observações:* ${notes}` : '',
-        `_Vou enviar a foto da receita logo abaixo._`
-      ].filter(Boolean).join('\n');
-
-      window.open(`https://wa.me/${selectedUnit.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
-      closeRecipeModal();
-    }
-
-    function scheduleService(serviceName) {
-      const msg = `Olá, Farmácias Francy (${selectedUnit.name})! Gostaria de informações sobre o serviço de *${serviceName}*.`;
-      window.open(`https://wa.me/${selectedUnit.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    // INICIALIZAÇÃO
-    document.addEventListener('DOMContentLoaded', () => {
-      renderCategories();
-      renderProducts();
-      renderUnitsGrid();
-      updateStoreStatus();
-      updateCartUI();
-    });
-  </script>
-</body>
-</html>
+        <button class="city-chip" onclick="filterUnits('Cabed
