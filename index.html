@@ -1821,7 +1821,7 @@
         </div>
         <div class="sort-box">
           <label for="sortSelect">Ordenar:</label>
-          <select id="sortSelect" onchange="sortProducts()">
+          <select id="sortSelect" onchange="filterAndSortProducts()">
             <option value="featured">Destaques</option>
             <option value="discount">Maior Desconto</option>
             <option value="price-asc">Menor Preço</option>
@@ -2235,21 +2235,23 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const TEST_WHATSAPP = '5583991743352';
+
     const UNITS = [
-      { id: 'torre', name: 'Torre (24 Horas)', city: 'João Pessoa', address: 'Av. Rui Barbosa, 645 - Torre', hours: 'Aberto 24 horas todos os dias', is24h: true, fee: 5.00, whatsapp: '5583999990001' },
-      { id: 'manaira', name: 'Manaíra (Próx. MAG Shopping)', city: 'João Pessoa', address: 'Av. Gov. Flávio Ribeiro Coutinho - Manaíra', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: '5583999990002' },
-      { id: 'bessa', name: 'Bessa', city: 'João Pessoa', address: 'Av. Gov. Argemiro de Figueiredo - Bessa', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: '5583999990003' },
-      { id: 'tambau', name: 'Tambaú', city: 'João Pessoa', address: 'Av. Nossa Sra. dos Navegantes - Tambaú', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: '5583999990004' },
-      { id: 'miramar', name: 'Miramar', city: 'João Pessoa', address: 'Av. Epitácio Pessoa - Miramar', hours: 'Seg a Sáb: 07h às 22h | Dom: 08h às 20h', is24h: false, fee: 5.00, whatsapp: '5583999990005' },
-      { id: 'cristo', name: 'Cristo Redentor', city: 'João Pessoa', address: 'Rua Horácio Trajano de Oliveira - Cristo', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990006' },
-      { id: 'valentina', name: 'Valentina Figueiredo', city: 'João Pessoa', address: 'Rua Mariângela Lucena Peixoto - Valentina', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: '5583999990007' },
-      { id: 'geisel', name: 'Ernesto Geisel', city: 'João Pessoa', address: 'Av. Valdemar Galdino Naziazeno - Geisel', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990008' },
-      { id: 'aguafria', name: 'Água Fria / Bancários', city: 'João Pessoa', address: 'Av. Diógenes Chianca - Água Fria', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: '5583999990009' },
-      { id: 'ernani', name: 'Ernani Sátiro', city: 'João Pessoa', address: 'Av. Cruz das Armas / Ernani Sátiro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 5.00, whatsapp: '5583999990010' },
-      { id: 'colinas', name: 'Colinas do Sul', city: 'João Pessoa', address: 'Av. Principal - Colinas do Sul', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 6.00, whatsapp: '5583999990011' },
-      { id: 'intermares', name: 'Intermares', city: 'Cabedelo', address: 'Av. Mar Vermelho - Intermares', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 7.00, whatsapp: '5583999990012' },
-      { id: 'cabedelo', name: 'Centro Cabedelo', city: 'Cabedelo', address: 'Praça Getúlio Vargas - Centro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: '5583999990013' },
-      { id: 'tibiri', name: 'Tibiri II', city: 'Santa Rita', address: 'Av. Campina Grande - Tibiri', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: '5583999990014' }
+      { id: 'torre', name: 'Torre (24 Horas)', city: 'João Pessoa', address: 'Av. Rui Barbosa, 645 - Torre', hours: 'Aberto 24 horas todos os dias', is24h: true, fee: 5.00, whatsapp: TEST_WHATSAPP },
+      { id: 'manaira', name: 'Manaíra (Próx. MAG Shopping)', city: 'João Pessoa', address: 'Av. Gov. Flávio Ribeiro Coutinho - Manaíra', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: TEST_WHATSAPP },
+      { id: 'bessa', name: 'Bessa', city: 'João Pessoa', address: 'Av. Gov. Argemiro de Figueiredo - Bessa', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: TEST_WHATSAPP },
+      { id: 'tambau', name: 'Tambaú', city: 'João Pessoa', address: 'Av. Nossa Sra. dos Navegantes - Tambaú', hours: 'Seg a Dom: 07h às 23h', is24h: false, fee: 6.00, whatsapp: TEST_WHATSAPP },
+      { id: 'miramar', name: 'Miramar', city: 'João Pessoa', address: 'Av. Epitácio Pessoa - Miramar', hours: 'Seg a Sáb: 07h às 22h | Dom: 08h às 20h', is24h: false, fee: 5.00, whatsapp: TEST_WHATSAPP },
+      { id: 'cristo', name: 'Cristo Redentor', city: 'João Pessoa', address: 'Rua Horácio Trajano de Oliveira - Cristo', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: TEST_WHATSAPP },
+      { id: 'valentina', name: 'Valentina Figueiredo', city: 'João Pessoa', address: 'Rua Mariângela Lucena Peixoto - Valentina', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 6.00, whatsapp: TEST_WHATSAPP },
+      { id: 'geisel', name: 'Ernesto Geisel', city: 'João Pessoa', address: 'Av. Valdemar Galdino Naziazeno - Geisel', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: TEST_WHATSAPP },
+      { id: 'aguafria', name: 'Água Fria / Bancários', city: 'João Pessoa', address: 'Av. Diógenes Chianca - Água Fria', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 5.00, whatsapp: TEST_WHATSAPP },
+      { id: 'ernani', name: 'Ernani Sátiro', city: 'João Pessoa', address: 'Av. Cruz das Armas / Ernani Sátiro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 5.00, whatsapp: TEST_WHATSAPP },
+      { id: 'colinas', name: 'Colinas do Sul', city: 'João Pessoa', address: 'Av. Principal - Colinas do Sul', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 6.00, whatsapp: TEST_WHATSAPP },
+      { id: 'intermares', name: 'Intermares', city: 'Cabedelo', address: 'Av. Mar Vermelho - Intermares', hours: 'Seg a Dom: 07h às 22h', is24h: false, fee: 7.00, whatsapp: TEST_WHATSAPP },
+      { id: 'cabedelo', name: 'Centro Cabedelo', city: 'Cabedelo', address: 'Praça Getúlio Vargas - Centro', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: TEST_WHATSAPP },
+      { id: 'tibiri', name: 'Tibiri II', city: 'Santa Rita', address: 'Av. Campina Grande - Tibiri', hours: 'Seg a Sáb: 07h às 21h', is24h: false, fee: 7.00, whatsapp: TEST_WHATSAPP }
     ];
 
     let selectedUnit = UNITS[0];
